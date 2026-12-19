@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>NEXUS · BLE Tactical Radar v4.1.12</title>
-<meta name="description" content="NEXUS BLE Tactical Radar v4.1.12 — personal-safety Bluetooth LE radar: find your own stuff, check for unknown item trackers travelling with you, honest LIVE/PRACTICE modes (Chrome scan, pick-one tracking, Bluefy on iPhone), brand decode, signal monitor and hot/cold find mode.">
+<title>NEXUS · BLE Tactical Radar v4.2.0</title>
+<meta name="description" content="NEXUS BLE Tactical Radar v4.2.0 — personal-safety Bluetooth LE radar: find your own stuff, check for unknown item trackers travelling with you, honest LIVE/PRACTICE modes (full scan in Chrome and in iPhone Safari with the beacio extension, pick-one tracking in Bluefy), brand decode, signal monitor and hot/cold find mode.">
 <meta name="theme-color" content="#0a0a0f">
 <link rel="icon" href="icons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png">
@@ -162,7 +162,7 @@ footer a{color:var(--c)}
     <span id="chip-mode" class="chip practice" data-testid="mode-chip" role="button" tabindex="0" title="What mode am I in? Tap for HOW TO GO LIVE">PRACTICE</span>
     <span id="chip-follow" class="chip alert" style="display:none">⚠ TRACKER</span>
     <span class="chip proto" title="Some tools are prototypes limited by what browsers allow">PROTO</span>
-    <span class="chip ver" id="ver">v4.1.12</span>
+    <span class="chip ver" id="ver">v4.2.0</span>
   </div>
 </header>
 
@@ -172,9 +172,9 @@ footer a{color:var(--c)}
     <details id="banner-how"><summary>How to go LIVE</summary>
       <div>• Android or desktop <b>Chrome / Edge</b> on HTTPS or localhost.<br>
       • Open-scan needs <code>chrome://flags/#enable-experimental-web-platform-features</code> → Enabled → relaunch.<br>
-      • iPhone/iPad: Safari (and Chrome/Edge/Firefox on iOS, which use Safari’s engine) has no Web Bluetooth — NEXUS stays PRACTICE there. Open this page in the free <b>Bluefy – Web BLE Browser</b> app to go LIVE one device at a time (<b>+ TRACK A DEVICE</b>). If a device gives no signal reading, NEXUS shows <b>link %</b> (how easily it connects) — never dBm.<br>
+      • iPhone/iPad: Safari has no built-in Web Bluetooth, but the <b>beacio</b> Safari extension adds it — with beacio enabled for this site, NEXUS does the <b>full nearby scan in Safari</b>, same as Chrome. No beacio? Open this page in the free <b>Bluefy – Web BLE Browser</b> app to go LIVE one device at a time (<b>+ TRACK A DEVICE</b>); if a device gives no signal reading there, NEXUS shows <b>link %</b> (how easily it connects) — never dBm.<br>
       • Then tap <b>START LIVE SCAN</b> (or <b>+ TRACK A DEVICE</b>) and allow the Bluetooth prompt.</div>
-      <div class="row" style="margin-top:.4rem"><button class="btn small" id="how-bluefy">GET BLUEFY (APP STORE)</button><button class="btn small" id="how-copy">COPY LINK</button><button class="btn small" id="how-full">FULL GUIDE</button></div>
+      <div class="row" style="margin-top:.4rem"><button class="btn small" id="how-beacio">GET BEACIO (SAFARI)</button><button class="btn small" id="how-bluefy">GET BLUEFY (APP STORE)</button><button class="btn small" id="how-copy">COPY LINK</button><button class="btn small" id="how-full">FULL GUIDE</button></div>
     </details>
   </div>
 </section>
@@ -286,6 +286,12 @@ footer a{color:var(--c)}
         </div>
         <p class="note">Rule: tracker-type device, not marked mine, nearby ≥ the time above, with mid/strong signal (≥ −80 dBm) at least 60% of that time. Trackers rotate their Bluetooth address (often every ~15 min near the owner). NEXUS tracks each tag by its own Bluetooth ID, so a rotated tag will still appear as a new ID — this is an estimate, not proof.</p>
       </div>
+      <div class="card" id="bg-watch-card" style="border-color:#60efff66;display:none">
+        <h3><span class="c">BACKGROUND TRACKER ALERTS · BEACIO</span><span class="chip proto">NEW</span></h3>
+        <p class="note" style="margin-top:0">With beacio, your iPhone can keep watching for <b>DULT unwanted-tracking beacons</b> (the cross-vendor “a tracker is travelling with someone” broadcast) and alert you <b>even with Safari closed</b>. Honest limits: this watches that one beacon type only — not every AirTag/Tile — delivery is best-effort, and beacio may start a <b>30-day website-pass trial</b> for this site when you first enable it. The foreground LIVE scan needs no pass. Stop it here any time, or in beacio's background settings.</p>
+        <div class="row"><button class="btn small primary" id="bg-watch-on">ENABLE BACKGROUND ALERTS</button><button class="btn small" id="bg-watch-off">STOP</button></div>
+        <p class="note" id="bg-watch-status" role="status">Not checked yet.</p>
+      </div>
       <div id="watch-list"></div>
       <div class="card" style="border-color:#ff008066">
         <h3><span class="p">DOSSIER · FOLLOWING-YOU TRAIL</span><span class="chip proto">NEW</span></h3>
@@ -363,11 +369,12 @@ footer a{color:var(--c)}
     <div class="note" style="margin:0 0 .2rem">WHAT THIS BROWSER CAN DO (checked just now)</div>
     <table id="cap-table"></table>
     <div class="note" style="margin:.8rem 0 .2rem">HOW TO GO LIVE</div>
-    <p><b class="c">iPhone / iPad:</b> Safari can't do Bluetooth — and neither can Chrome, Edge or Firefox on iPhone (Apple makes them all use Safari's engine). Install the free <b>Bluefy – Web BLE Browser</b> app, open this page in it, and allow Bluetooth. Then tap <b>GO LIVE · PICK DEVICE</b> or <b>+ TRACK A DEVICE</b> (the button label matches what this browser can do). Bluefy lets you pick devices one at a time; if a device can't give a signal reading, NEXUS measures how easily it connects instead — shown as <b>link %</b>, not dBm. A full nearby scan and passive Tracker Watch on iPhone need the planned <b>native NEXUS iOS app</b> later — this web cut stays honest about that limit.</p>
-    <div class="row"><button class="btn small primary" id="help-bluefy">GET BLUEFY (APP STORE)</button><button class="btn small" id="help-copy">COPY LINK</button></div>
+    <p><b class="c">iPhone / iPad — full scan in Safari (beacio):</b> Safari has no built-in Web Bluetooth, but the <b>beacio</b> Safari extension adds it. Install beacio, then Settings → Apps → Safari → Extensions → beacio → Allow Extension, and under Permissions choose Other Websites → Allow. Open this page in a regular Safari tab, tap <b>START LIVE SCAN</b>, and allow Bluetooth. If it says Web Bluetooth is not enabled for this origin, tap the Page Menu in Safari, choose beacio → Enable Web Bluetooth, and tap START LIVE SCAN again. That gives the full nearby scan and passive Tracker Watch on iPhone — real dBm, everything around you. Foreground scanning needs no website pass.</p>
+    <p><b class="c">iPhone / iPad — pick-one fallback (Bluefy):</b> No beacio? Install the free <b>Bluefy – Web BLE Browser</b> app, open this page in it, and allow Bluetooth. Then tap <b>GO LIVE · PICK DEVICE</b> or <b>+ TRACK A DEVICE</b>. Bluefy lets you pick devices one at a time; if a device can't give a signal reading, NEXUS measures how easily it connects instead — shown as <b>link %</b>, not dBm.</p>
+    <div class="row"><button class="btn small primary" id="help-beacio">GET BEACIO (SAFARI)</button><button class="btn small" id="help-bluefy">GET BLUEFY (APP STORE)</button><button class="btn small" id="help-copy">COPY LINK</button></div>
     <p><b class="c">Android:</b> Use Chrome. Turn on Bluetooth and Location, and allow Chrome “Nearby devices”. To see <i>everything</i> around you, open <code>chrome://flags/#enable-experimental-web-platform-features</code>, set it to Enabled, relaunch. Without the flag you can still track devices one at a time.</p>
-    <p><b class="c">Computer:</b> Chrome or Edge on Windows/Mac (same flag for the full scan). Firefox and Safari can't do Bluetooth.</p>
-    <p class="note">Live Mode only reads the public “I'm here” broadcasts devices already send. It doesn't pair, doesn't connect (except GATT Explorer and Bluefy's link check, which only touch the one device you picked), and nothing leaves your phone. Many phones change their Bluetooth ID every few minutes on purpose, so the same phone can show up as a “new” device.</p>
+    <p><b class="c">Computer:</b> Chrome or Edge on Windows/Mac (same flag for the full scan). Firefox can't do Bluetooth; Safari on a Mac can't either — beacio is iPhone/iPad Safari only.</p>
+    <p class="note">Live Mode only reads the public “I'm here” broadcasts devices already send. It doesn't pair, doesn't connect (except GATT Explorer and the pick-one link check, which only touch the one device you picked), and nothing leaves your phone. Many phones change their Bluetooth ID every few minutes on purpose, so the same phone can show up as a “new” device.</p>
     <p class="note">NEXUS is a personal-safety and find-my-stuff tool: locate your own keys, earbuds and tags, and check whether an unknown item tracker is travelling with you. Distances and directions are estimates, not proof.</p>
   </div>
 </div>
@@ -388,7 +395,7 @@ footer a{color:var(--c)}
 </div>
 
 <footer>
-  NEXUS BLE Tactical Radar v4.1.12 · Original NEXUS design by DoubleA (AntManThePro) · MIT · Includes KalmanJS (MIT, Wouter Bulten). Distances and directions are estimates. Tracker Watch is a personal-safety aid for spotting unknown item trackers travelling with you, not proof of tracking. LIVE on iPhone via Bluefy (link % is not dBm).
+  NEXUS BLE Tactical Radar v4.2.0 · Original NEXUS design by DoubleA (AntManThePro) · MIT · Includes KalmanJS (MIT, Wouter Bulten). Distances and directions are estimates. Tracker Watch is a personal-safety aid for spotting unknown item trackers travelling with you, not proof of tracking. LIVE on iPhone: full scan in Safari with the beacio extension, or pick-one in Bluefy (link % is not dBm).
   <br><small>Egg: if this radar finds your AirPods in the couch again, you owe DoubleA a coffee. Fine print: distances are estimates, the couch is not a Faraday cage, and no trackers were followed — or harmed — in the making of this footer. Not perfect, just real.</small>
 </footer>
 <script>
@@ -396,15 +403,15 @@ footer a{color:var(--c)}
 var KalmanFilter=function(){"use strict";function s(t,i){for(var e=0;e<i.length;e++){var s=i[e];s.enumerable=s.enumerable||!1,s.configurable=!0,"value"in s&&(s.writable=!0),Object.defineProperty(t,s.key,s)}}return function(){function v(){var t=0<arguments.length&&void 0!==arguments[0]?arguments[0]:{},i=t.R,e=void 0===i?1:i,s=t.Q,n=void 0===s?1:s,r=t.A,h=void 0===r?1:r,a=t.B,o=void 0===a?0:a,u=t.C,c=void 0===u?1:u;!function(t,i){if(!(t instanceof i))throw new TypeError("Cannot call a class as a function")}(this,v),this.R=e,this.Q=n,this.A=h,this.C=c,this.B=o,this.cov=NaN,this.x=NaN}var t,i,e;return t=v,(i=[{key:"filter",value:function(t){var i=1<arguments.length&&void 0!==arguments[1]?arguments[1]:0;if(isNaN(this.x))this.x=1/this.C*t,this.cov=1/this.C*this.Q*(1/this.C);else{var e=this.predict(i),s=this.uncertainty(),n=s*this.C*(1/(this.C*s*this.C+this.Q));this.x=e+n*(t-this.C*e),this.cov=s-n*this.C*s}return this.x}},{key:"predict",value:function(){var t=0<arguments.length&&void 0!==arguments[0]?arguments[0]:0;return this.A*this.x+this.B*t}},{key:"uncertainty",value:function(){return this.A*this.cov*this.A+this.R}},{key:"lastMeasurement",value:function(){return this.x}},{key:"setMeasurementNoise",value:function(t){this.Q=t}},{key:"setProcessNoise",value:function(t){this.R=t}}])&&s(t.prototype,i),e&&s(t,e),v}()}();
 </script>
 <script>
-/* NEXUS · BLE Tactical Radar v4.1.12 — DoubleA (AntManThePro) — MIT */
+/* NEXUS · BLE Tactical Radar v4.2.0 — DoubleA (AntManThePro) — MIT */
 (() => {
 'use strict';
-const VERSION = '4.1.12';
+const VERSION = '4.2.0';
 const M2FT = 3.28084;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const hex = (dv) => { if (!dv) return ''; const b = dv instanceof DataView ? new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength) : dv; return Array.from(b, x => x.toString(16).padStart(2,'0').toUpperCase()).join(' '); };
-const bytes = (dv) => dv instanceof DataView ? new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength) : (dv || new Uint8Array());
+const hex = (dv) => Array.from(bytes(dv), x => x.toString(16).padStart(2,'0').toUpperCase()).join(' ');
+const bytes = (dv) => { if (!dv) return new Uint8Array(); if (dv instanceof DataView) return new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength); if (dv instanceof ArrayBuffer) return new Uint8Array(dv); if (ArrayBuffer.isView(dv)) return new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength); return Uint8Array.from(dv); };
 const h4 = n => '0x' + n.toString(16).toUpperCase().padStart(4,'0');
 const fmtDur = ms => { const s = Math.max(0, Math.round(ms/1000)); if (s < 60) return s + 's'; const m = Math.floor(s/60); if (m < 60) return m + 'm ' + (s%60) + 's'; return Math.floor(m/60) + 'h ' + (m%60) + 'm'; };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -534,6 +541,7 @@ const FAMILIAR_MS = 30 * 60 * 1000;
 const UA = navigator.userAgent || '';
 const LIVE_URL = (window.location.protocol === 'http:' || window.location.protocol === 'https:') ? window.location.origin + window.location.pathname : 'https://nexus-ble-radar.netlify.app/';
 const BLUEFY_URL = 'https://apps.apple.com/app/id1492822055';
+const BEACIO_URL = 'https://beacio.com/setup';
 const cap = {
   iOS: /iPad|iPhone|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
   android: /Android/i.test(UA),
@@ -547,12 +555,14 @@ cap.scan = cap.bt && typeof navigator.bluetooth.requestLEScan === 'function';
 cap.pick = cap.bt && typeof navigator.bluetooth.requestDevice === 'function';
 cap.gatt = cap.pick;
 cap.watch = cap.bt && typeof window.BluetoothDevice === 'function' && 'watchAdvertisements' in BluetoothDevice.prototype;
-cap.bluefy = cap.iOS && cap.bt;
+cap.beacio = cap.iOS && !!window.beacioIOS;
+cap.beacioBg = !!(window.beacioIOS && window.beacioIOS.backgroundSync && typeof window.beacioIOS.backgroundSync.registerBeaconScanning === 'function');
+cap.bluefy = cap.iOS && cap.bt && !cap.beacio && !cap.scan;
 cap.orientationNeedsPermission = cap.orientation && typeof DeviceOrientationEvent.requestPermission === 'function';
 function noLiveReason() {
   if (!cap.secure) return ['Bluetooth only works on a secure (https://) page. Open ' + LIVE_URL + ' instead.', ['copy', 'help']];
   if (!cap.bt) {
-    if (cap.iOS) return ['This iPhone browser can\'t use Bluetooth — Safari, and Chrome/Edge/Firefox on iPhone too (Apple makes them all run Safari\'s engine). To go LIVE on your iPhone, open this page in the free Bluefy – Web BLE Browser app.', ['bluefy', 'copy', 'help']];
+    if (cap.iOS) return ['Safari has no built-in Web Bluetooth. Install the beacio Safari extension and enable it for this site to get the full LIVE scan right here in Safari — or open this page in the free Bluefy app to go LIVE one device at a time.', ['beacio', 'bluefy', 'copy', 'help']];
     if (cap.firefox) return ['Firefox doesn\'t support Web Bluetooth. Open this page in Chrome or Edge to go LIVE.', ['copy', 'help']];
     if (cap.chromium) return ['Bluetooth is switched off for web pages in this browser. In Chrome/Edge, turn on chrome://flags/#enable-experimental-web-platform-features (Brave: brave://flags/#brave-web-bluetooth-api) and relaunch.', ['copy', 'help']];
     return ['This browser has no Web Bluetooth. Use Chrome or Edge (Android, Windows, Mac), or Bluefy on iPhone.', ['copy', 'help']];
@@ -561,10 +571,11 @@ function noLiveReason() {
   return null;
 }
 cap.live = !noLiveReason();
-cap.code = !cap.secure ? 'insecure' : !cap.bt ? (cap.iOS ? 'ios' : cap.firefox ? 'firefox' : 'none') : cap.scan ? 'ready' : cap.pick ? (cap.bluefy ? 'bluefy' : 'pick') : 'none';
+cap.code = !cap.secure ? 'insecure' : !cap.bt ? (cap.iOS ? 'ios' : cap.firefox ? 'firefox' : 'none') : cap.scan ? (cap.beacio ? 'beacio' : 'ready') : cap.pick ? (cap.bluefy ? 'bluefy' : 'pick') : 'none';
 cap.why = (noLiveReason() || [null])[0]
-  || (cap.scan ? 'This browser can scan for real. Tap START LIVE SCAN and allow the Bluetooth prompt to go LIVE.'
+  || (cap.scan ? (cap.beacio ? 'beacio detected: full LIVE scan in Safari. Tap START LIVE SCAN and allow Bluetooth.' : cap.iOS ? 'Full LIVE scan is available on this iPhone. Tap START LIVE SCAN and allow Bluetooth.' : 'This browser can scan for real. Tap START LIVE SCAN and allow the Bluetooth prompt to go LIVE.')
     : cap.bluefy ? 'Bluefy detected: go LIVE one device at a time (+ TRACK A DEVICE). If a device gives no signal reading, NEXUS shows link % — not dBm.'
+    : cap.iOS ? 'Web Bluetooth is here on this iPhone, but open scanning (requestLEScan) is not available in this browser — you can go LIVE one device at a time (+ TRACK A DEVICE). For the full scan in Safari, enable beacio for this site and reload.'
     : 'Web Bluetooth is here, but open scanning (requestLEScan) is off — you can go LIVE one device at a time (+ TRACK A DEVICE), or enable chrome://flags/#enable-experimental-web-platform-features and relaunch to see everything nearby.');
 const liveLabel = () => !cap.live ? 'HOW TO GO LIVE' : cap.scan ? 'START LIVE SCAN' : 'GO LIVE · PICK DEVICE';
 
@@ -580,7 +591,7 @@ function setState(s, reason) {
     chip.textContent = 'LIVE';
     $('banner-title').textContent = 'LIVE';
     $('banner-text').textContent = liveKind === 'pick'
-      ? (cap.bluefy ? 'Real Bluetooth, one picked device at a time (Bluefy can\'t list everything around you). Devices without a signal reading show link % — how easily they connect — not dBm.' : 'Real Bluetooth, tracking only the device(s) you picked. To see everything nearby, enable chrome://flags/#enable-experimental-web-platform-features and relaunch.')
+      ? (cap.bluefy ? 'Real Bluetooth, one picked device at a time (Bluefy can\'t list everything around you). Devices without a signal reading show link % — how easily they connect — not dBm.' : cap.iOS ? 'Real Bluetooth, tracking only the device(s) you picked.' : 'Real Bluetooth, tracking only the device(s) you picked. To see everything nearby, enable chrome://flags/#enable-experimental-web-platform-features and relaunch.')
       : liveAdvCount ? 'Real Bluetooth advertisements from your radio. Distances and directions are estimates from signal strength.' : 'Scanning with your real Bluetooth radio — waiting for the first advertisement…';
     $('banner-how').style.display = 'none';
     $('hud-status').className = 'g'; $('hud-status').textContent = liveStatusText();
@@ -622,6 +633,7 @@ function beginLive(kind) {
   if (kind === 'pick' && !cap.scan) {
     showHint(cap.bluefy
       ? 'LIVE in Bluefy: you pick devices one at a time (Bluefy can\'t list everything around you). If a device can\'t give a signal reading, NEXUS measures how easily it connects instead — shown as “link %”, not dBm. Works best with earbuds, tags, bands and sensors; other phones usually refuse.'
+      : cap.iOS ? 'LIVE, one device at a time. For the full nearby scan in Safari, enable beacio for this site and reload, then tap START LIVE SCAN.'
       : 'LIVE, one device at a time. To see everything nearby, turn on chrome://flags/#enable-experimental-web-platform-features and relaunch.',
       ['pick', 'compass', 'help']);
   } else if (cap.orientation && heading == null) {
@@ -662,6 +674,15 @@ async function startLive() {
       beginLive('scan');
       return;
     } catch (e) {
+      const em = (e && e.message) || '';
+      if (em === 'User has not enabled Web Bluetooth for this origin.') {
+        enterPractice('beacio is installed but Web Bluetooth is not enabled for this site yet. In Safari tap the Page Menu, choose beacio → Enable Web Bluetooth, then tap START LIVE SCAN again.', ['help']);
+        return;
+      }
+      if (em === 'Reload this page and try again.' || em === 'Beacio activation timed out') {
+        enterPractice('beacio asked for a reload. Reload this page, then tap START LIVE SCAN again.', ['help']);
+        return;
+      }
       if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) {
         enterPractice('Bluetooth permission was not given (or the prompt was closed), so no real radio. Tap ' + liveLabel() + ' again and choose Allow.' + (cap.android ? ' On Android, Chrome also needs Location + “Nearby devices” permission.' : ''), cap.pick ? ['pick', 'help'] : ['help']);
         return;
@@ -696,7 +717,9 @@ async function pickDevice() {
     $('banner-text').textContent = 'Pick a device from the browser list…';
     bt = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: ['battery_service', 'device_information'] });
   } catch (e) {
-    const msg = e && e.name === 'NotFoundError' ? 'No device picked (or none found).'
+    const msg = e && e.message === 'User has not enabled Web Bluetooth for this origin.' ? 'beacio: Web Bluetooth is not enabled for this site yet. In Safari tap the Page Menu, choose beacio → Enable Web Bluetooth, then try again.'
+      : e && (e.message === 'Reload this page and try again.' || e.message === 'Beacio activation timed out') ? 'beacio asked for a reload. Reload this page, then try again.'
+      : e && e.name === 'NotFoundError' ? 'No device picked (or none found).'
       : e && e.name === 'SecurityError' ? 'The browser blocked the picker — tap + TRACK A DEVICE.'
       : 'Couldn\'t open the device picker: ' + ((e && e.message) || e) + '.';
     if (realRadio) { setState(state); $('banner-text').textContent = msg; return; }
@@ -769,11 +792,13 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 /* ---------- Hint strip + HOW TO GO LIVE help (A) ---------- */
 async function copyLink() {
-  try { await navigator.clipboard.writeText(LIVE_URL); $('hud-status').textContent = '● Link copied — paste it into Bluefy / Chrome'; }
+  try { await navigator.clipboard.writeText(LIVE_URL); $('hud-status').textContent = '● Link copied — open it in Safari (beacio) / Bluefy / Chrome'; }
   catch (e) { prompt('Copy this link:', LIVE_URL); }
 }
 const openBluefy = () => window.open(BLUEFY_URL, '_blank', 'noopener');
+const openBeacio = () => window.open(BEACIO_URL, '_blank', 'noopener');
 const HINT_BTNS = {
+  beacio: ['GET BEACIO (SAFARI)', openBeacio],
   bluefy: ['GET BLUEFY (APP STORE)', openBluefy],
   copy: ['COPY LINK', copyLink],
   pick: ['+ TRACK A DEVICE', () => pickDevice()],
@@ -795,10 +820,11 @@ function hideHint() { $('live-hint').classList.remove('on'); }
 function renderHelp() {
   const yes = '<b class="g">YES</b>', no = '<b class="p">NO</b>', maybe = '<b class="y">?</b>';
   const rows = [
-    ['Web Bluetooth', cap.bt ? yes : no, cap.bt ? (cap.bluefy ? 'Bluefy (or another iOS BLE browser)' : 'available') : (cap.iOS ? 'iPhone browsers don\'t have it — use Bluefy' : 'use Chrome/Edge')],
+    ['Web Bluetooth', cap.bt ? yes : no, cap.bt ? (cap.beacio ? 'beacio extension in Safari' : cap.bluefy ? 'Bluefy (or another iOS BLE browser)' : 'available') : (cap.iOS ? 'Safari needs the beacio extension (full scan) or Bluefy (pick-one)' : 'use Chrome/Edge')],
     ['Secure page (https)', cap.secure ? yes : no, cap.secure ? '' : 'Bluetooth needs https://'],
     ['Bluetooth radio on', btAvailable === true ? yes : btAvailable === false ? no : maybe, btAvailable == null ? 'not reported' : ''],
-    ['See everything nearby', cap.scan ? yes : no, cap.scan ? 'requestLEScan' : (cap.bt && cap.chromium ? 'needs the experimental flag' : 'not in this browser')],
+    ['See everything nearby', cap.scan ? yes : no, cap.scan ? 'requestLEScan' + (cap.beacio ? ' via beacio' : '') : (cap.bt && cap.chromium && !cap.iOS ? 'needs the experimental flag' : 'not in this browser')],
+    ['Background tracker alerts', cap.beacioBg ? yes : no, cap.beacioBg ? 'beacio backgroundSync (DULT beacons, Safari closed)' : (cap.iOS ? 'needs beacio + companion app' : 'iPhone beacio only')],
     ['Pick one device', cap.pick ? yes : no, cap.pick ? 'requestDevice' : ''],
     ['Live dBm for picked device', cap.watch ? yes : (cap.pick ? maybe : no), cap.watch ? 'watchAdvertisements' : (cap.pick ? 'checked after you pick — falls back to link % (not dBm)' : '')],
     ['Compass', cap.orientation ? (heading != null ? yes : maybe) : no, cap.orientation ? (heading != null ? Math.round(heading) + '°' : 'tap COMPASS') : '']
@@ -810,7 +836,7 @@ function renderHelp() {
     : cap.scan ? 'This browser can go LIVE and see everything nearby — tap START LIVE SCAN.'
     : 'This browser can go LIVE one device at a time — tap ' + liveLabel() + ' or + TRACK A DEVICE.';
   $('help-mode-note').textContent = realRadio
-    ? 'LIVE: real Bluetooth signals. Distance is a rough guess from signal strength (walls, bodies and pockets change it a lot). Direction is unknown until you turn slowly in a full circle with COMPASS on (or SWEEP in FIND) — hollow dots = direction not known yet. Link % (Bluefy) is not dBm. Feet shown.'
+    ? 'LIVE: real Bluetooth signals. Distance is a rough guess from signal strength (walls, bodies and pockets change it a lot). Direction is unknown until you turn slowly in a full circle with COMPASS on (or SWEEP in FIND) — hollow dots = direction not known yet. Link % (pick-one) is not dBm. Feet shown.'
     : 'PRACTICE: these are made-up devices so you can learn the app. Distance is a rough guess from how strong the Bluetooth signal is. Practice directions are simulated (real phones can\'t tell exact angle without special antennas). Feet shown.';
 }
 function openHelp() { renderHelp(); $('help').classList.add('on'); }
@@ -822,12 +848,12 @@ function onLiveAdv(ev) {
   if (seenEvents.has(ev)) return; seenEvents.add(ev);
   const rawR = ev.rssi;
   if (typeof rawR !== 'number' || !isFinite(rawR) || rawR >= 20 || rawR < -127) return;
-  const mfg = []; try { ev.manufacturerData && ev.manufacturerData.forEach((data, id) => mfg.push({ id, data })); } catch (e) {}
-  const svcData = []; try { ev.serviceData && ev.serviceData.forEach((data, uuid) => svcData.push({ uuid, data })); } catch (e) {}
+  const mfg = []; try { const md = ev.manufacturerData; if (md && md.forEach) md.forEach((data, id) => mfg.push({ id: +id, data })); else if (md) Object.keys(md).forEach(k => mfg.push({ id: +k, data: md[k] })); } catch (e) {}
+  const svcData = []; try { const sd = ev.serviceData; if (sd && sd.forEach) sd.forEach((data, uuid) => svcData.push({ uuid, data })); else if (sd) Object.keys(sd).forEach(k => svcData.push({ uuid: k, data: sd[k] })); } catch (e) {}
   liveAdvCount++;
   if (liveAdvCount === 1 || liveAdvCount % 25 === 0) setState('live');
   const tx = (typeof ev.txPower === 'number' && isFinite(ev.txPower) && ev.txPower < 30) ? ev.txPower : null;
-  ingest({ id: ev.device.id, name: ev.name || ev.device.name || '', rssi: rawR, txPower: tx, uuids: ev.uuids || [], mfg, svcData, appearance: ev.appearance }, false);
+  ingest({ id: ev.device.id, name: ev.name || ev.device.name || '', rssi: rawR, txPower: tx, uuids: Array.from(ev.uuids || []), mfg, svcData, appearance: ev.appearance }, false);
 }
 
 function hashAngle(id) { let h = 2166136261; for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 3600) / 3600 * Math.PI * 2; }
@@ -1288,7 +1314,7 @@ function renderWatch() {
     </div>`;
   }).join('') : `<div class="empty">${
     (realRadio && !bleScan)
-      ? 'Tracker Watch needs the full nearby scan to hear unknown trackers. Not available in this pick-one / Bluefy mode — use your phone\'s built-in unknown-tracker alerts (Find My / Android Unknown Tracker Alerts). Tags you mark as mine never appear here.'
+      ? 'Tracker Watch needs the full nearby scan to hear unknown trackers. Not available in this pick-one mode — use your phone\'s built-in unknown-tracker alerts (Find My / Android Unknown Tracker Alerts). Tags you mark as mine never appear here.'
       : ('No unknown item trackers heard' + (state === 'live' ? ' yet' : '') + '. Tags you mark as mine never appear here.')
   }</div>`;
   const b = $('watch-badge'); b.textContent = alerts || watching; b.classList.toggle('on', alerts + watching > 0); b.style.background = alerts ? '#ff0080' : '#ff008088';
@@ -1340,7 +1366,7 @@ function renderDecoder(d) {
   if (!(a.mfg||[]).length && !(a.uuids||[]).length && !(a.svcData||[]).length) rows.push(['Advertisement data', 'No company ID, service UUIDs, or manufacturer data came with this advertisement, so there is nothing to decode from. Some browsers hide these fields.']);
   rows.push(['TX power', a.txPower != null ? a.txPower + ' dBm' : '<span class="m">not advertised</span>']);
   if (a.appearance != null) rows.push(['Appearance', '0x' + Number(a.appearance).toString(16)]);
-  if (d.unit === 'link') { rows.push(['Link quality', Math.round(d.linkScore||0) + '% link <span class="m">(connect success × speed — not dBm)</span>']); rows.push(['Source', '<span class="m">Picked in the browser chooser; this browser gives no signal strength or advertisement data for it (Bluefy link check).</span>']); }
+  if (d.unit === 'link') { rows.push(['Link quality', Math.round(d.linkScore||0) + '% link <span class="m">(connect success × speed — not dBm)</span>']); rows.push(['Source', '<span class="m">Picked in the browser chooser; this browser gives no signal strength or advertisement data for it (pick-one link check).</span>']); }
   else rows.push(['RSSI raw / smooth', d.hasReading ? Math.round(d.raw) + ' / ' + Math.round(d.filt) + ' dBm' : 'waiting…']);
   rows.push(['Browser ID', `<span class="y">${esc(d.id)}</span> <span class="m">(not MAC)</span>`]);
   (dec.notes||[]).forEach(n => rows.push(['Note', esc(n)]));
@@ -1427,7 +1453,7 @@ async function enableCompass() {
 function startSweep() {
   const d = selectedId && devices.get(selectedId);
   if (!d) { $('find-sweep-out').textContent = 'Pick a device first.'; return; }
-  if (d.unit === 'link') { $('find-sweep-out').textContent = 'Sweep needs real signal-strength readings; this device only gives link % (Bluefy link check). Use COMPASS + turning slowly and follow HOT/COLD.'; return; }
+  if (d.unit === 'link') { $('find-sweep-out').textContent = 'Sweep needs real signal-strength readings; this device only gives link % (pick-one link check). Use COMPASS + turning slowly and follow HOT/COLD.'; return; }
   // Resume a paused sweep for the same device: keep its bins, give a fresh 20 s to fill the rest.
   if (sweep && sweep.paused && sweep.deviceId === d.id) {
     sweep.paused = false; sweep.start = Date.now();
@@ -1505,6 +1531,7 @@ $('chip-mode').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.pr
 $('help-close').onclick = closeHelp;
 $('help').onclick = e => { if (e.target.id === 'help') closeHelp(); };
 $('help-bluefy').onclick = openBluefy; $('how-bluefy').onclick = openBluefy;
+$('help-beacio').onclick = openBeacio; $('how-beacio').onclick = openBeacio;
 $('help-copy').onclick = copyLink; $('how-copy').onclick = copyLink;
 $('how-full').onclick = openHelp;
 if (cap.orientation) $('btn-compass').style.display = '';
@@ -1623,6 +1650,73 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 setInterval(render, 200);
+/* ---------- Background tracker alerts (beacio backgroundSync, DULT beacon) ---------- */
+const BG_DULT = '0000fcb2-0000-1000-8000-00805f9b34fb';
+const BG_KEY = 'nexus-ble-bg-dult-v1';
+let bgBusy = false;
+function bgStatus(t) { const el = $('bg-watch-status'); if (el) el.textContent = t; }
+async function bgRefresh(keepMsg) {
+  const card = $('bg-watch-card'); if (!card) return;
+  if (!cap.beacioBg) { card.style.display = 'none'; return; }
+  card.style.display = '';
+  const bg = window.beacioIOS.backgroundSync;
+  try {
+    const id = localStorage.getItem(BG_KEY);
+    const all = bg.getRegistrations ? await bg.getRegistrations() : [];
+    const mine = all.find(r => r.id === id && r.type === 'beacon-scan');
+    $('bg-watch-on').disabled = !!mine;
+    bgStatus(keepMsg || (mine ? 'ON — watching for DULT unwanted-tracking beacons, even with Safari closed. Delivery is best-effort; keep notifications for beacio allowed.'
+      : all.some(r => r.type === 'beacon-scan') ? 'Another beacon scan is registered for this site. Review it in beacio background settings before enabling this one.'
+      : 'OFF — tap ENABLE to register background alerts with beacio.'));
+  } catch (e) { bgStatus(keepMsg || 'Could not check beacio registrations. Open beacio, return here, and try again.'); }
+}
+async function bgEnable() {
+  if (bgBusy) return; bgBusy = true;
+  const bg = window.beacioIOS && window.beacioIOS.backgroundSync;
+  let outcome = null;
+  try {
+    if (!bg || !bg.registerBeaconScanning || !bg.requestPermission || !bg.getRegistrations) { outcome = 'Open in Safari with beacio enabled, companion app running.'; return; }
+    const all = await bg.getRegistrations();
+    if (all.some(r => r.type === 'beacon-scan')) { outcome = 'A beacon scan already exists for this site. Review it in beacio first — NEXUS will not stack a second one.'; return; }
+    if (await bg.requestPermission() !== 'granted') { outcome = 'Notifications not granted. Check Settings → Notifications → beacio, then try again. No scan started.'; return; }
+    const reg = await bg.registerBeaconScanning({
+      filters: [{ services: [BG_DULT] }],
+      cooldownSeconds: 300,
+      template: { title: 'NEXUS tracker alert', body: 'An unwanted-tracking beacon is near your iPhone. Open NEXUS Radar and check bags, coat and car.' }
+    });
+    try { localStorage.setItem(BG_KEY, reg.id); if (!reg.id || localStorage.getItem(BG_KEY) !== reg.id) throw new Error('store'); }
+    catch (e) { try { await reg.unregister(); } catch (x) {} outcome = 'Could not save the registration on this phone, so the scan was removed. Foreground LIVE scan still works.'; return; }
+    outcome = 'ON — registered with beacio. Test it near a DULT beacon; a registration alone does not prove delivery.';
+  } catch (e) {
+    outcome = e && e.message === 'User has not enabled Web Bluetooth for this origin.'
+      ? 'beacio: Web Bluetooth is not enabled for this site yet. In Safari tap the Page Menu, choose beacio → Enable Web Bluetooth, then try again.'
+      : e && (e.message === 'Reload this page and try again.' || e.message === 'Beacio activation timed out') ? 'beacio asked for a reload. Reload this page, then tap ENABLE BACKGROUND ALERTS again.'
+      : e && e.name === 'InvalidStateError' ? 'beacio check pending. Try again shortly.'
+      : 'Could not enable background alerts. Check the beacio companion app, website pass, and notification permission, then retry. Foreground LIVE scan is unaffected.';
+  } finally { bgBusy = false; bgRefresh(outcome); }
+}
+async function bgDisable() {
+  if (bgBusy) return; bgBusy = true;
+  const bg = window.beacioIOS && window.beacioIOS.backgroundSync;
+  let outcome = null;
+  try {
+    if (!bg || !bg.getRegistrations) { outcome = 'Open in Safari with beacio enabled to stop it, or stop it in beacio background settings.'; return; }
+    const id = localStorage.getItem(BG_KEY);
+    const all = await bg.getRegistrations();
+    const mine = all.find(r => r.id === id && r.type === 'beacon-scan');
+    if (!mine) { outcome = 'No matching NEXUS registration listed. If alerts still arrive, review background settings in beacio.'; return; }
+    await mine.unregister();
+    const after = await bg.getRegistrations();
+    if (after.some(r => r.id === id)) { outcome = 'Removal unconfirmed. Review beacio background settings and retry STOP.'; return; }
+    try { localStorage.removeItem(BG_KEY); } catch (e) {}
+    outcome = 'OFF — registration removed and verified gone.';
+  } catch (e) { outcome = e && (e.message === 'Reload this page and try again.' || e.message === 'Beacio activation timed out') ? 'beacio asked for a reload. Reload this page, then tap STOP again — or stop it in beacio background settings.' : 'Stop unconfirmed. Check beacio background settings and retry STOP.'; }
+  finally { bgBusy = false; bgRefresh(outcome); }
+}
+if ($('bg-watch-on')) $('bg-watch-on').onclick = bgEnable;
+if ($('bg-watch-off')) $('bg-watch-off').onclick = bgDisable;
+bgRefresh();
+
 // boot: always starts in honest PRACTICE
 setState('practice', cap.live ? 'Live is available — tap ' + liveLabel() + '.' : cap.why);
 seedPracticeDevices();
